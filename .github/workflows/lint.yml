@@ -1,0 +1,23 @@
+name: lint
+
+on: [push, pull_request]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check
+        run: python3 -m py_compile compare.py
+      - name: No placeholder text left in published docs
+        run: |
+          # Publishing with USER or TODO still in the README is the kind of
+          # small sloppiness that undermines a credibility artifact.
+          if grep -rn "github.com/USER/" README.md post/ 2>/dev/null; then
+            echo "::error::replace USER with the real GitHub handle"
+            exit 1
+          fi
+          echo "no placeholders"
