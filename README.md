@@ -1,70 +1,90 @@
 # pdfa-benchmark
 
-Which PDF generators can actually emit conformant **PDF/A** and **PDF/UA**?
-Every result here is the verdict of [veraPDF](https://verapdf.org), the veraPDF
-Consortium's ISO 19005 / 14289 reference validator. No vendor's own conformance
-claim is taken at face value, including ours.
+Which PDF generators can actually produce conformant PDF/A and PDF/UA?
 
-**Disclosure:** written by the author of a Typst-based PDF API. Typst comes out
-well here, so treat the framing with appropriate suspicion — and then run it
-yourself. That is the entire point of publishing the harness. Results are
-reproducible in one command, the test documents are deliberately plain, and
-nothing is contrived to make any engine fail.
+Every result here is a verdict from [veraPDF](https://verapdf.org), the veraPDF
+Consortium's reference validator for ISO 19005 and ISO 14289. No generator's own
+conformance claim is taken at face value, including the one that comes out well.
+
+**Disclosure:** I wrote this and I also build a Typst-based PDF API. Typst
+performs well in these results, so treat my framing with suspicion and run the
+harness yourself. That is why it is published. One command reproduces
+everything, the test documents are plain, and nothing is arranged to make an
+engine fail.
 
 ## Results
 
-Same logical document — heading, paragraph, table with a marked header row —
-rendered by each engine and validated at each conformance level.
+The same document rendered by each engine, then validated at each conformance
+level. It contains a heading, a paragraph, and a table with a marked header row.
 
 | level | headless Chrome | Typst |
 |---|---|---|
-| PDF/A-1b | FAIL — 9 rules | **PASS** |
-| PDF/A-1a | FAIL — 9 rules | **PASS** |
-| PDF/A-2b | FAIL — 3 rules | **PASS** |
-| PDF/A-2u | FAIL — 3 rules | **PASS** |
-| PDF/A-2a | FAIL — 3 rules | **PASS** |
-| PDF/A-3b | FAIL — 3 rules | **PASS** |
-| PDF/A-4 | FAIL — 6 rules | **PASS** |
-| PDF/UA-1 | FAIL — 1 rule | **PASS** |
+| PDF/A-1b | FAIL, 9 rules | **PASS** |
+| PDF/A-1a | FAIL, 9 rules | **PASS** |
+| PDF/A-2b | FAIL, 3 rules | **PASS** |
+| PDF/A-2u | FAIL, 3 rules | **PASS** |
+| PDF/A-2a | FAIL, 3 rules | **PASS** |
+| PDF/A-3b | FAIL, 3 rules | **PASS** |
+| PDF/A-4 | FAIL, 6 rules | **PASS** |
+| PDF/UA-1 | FAIL, 1 rule | **PASS** |
 
-We report **distinct ISO rules violated**, not raw failed-check counts. A
-single rule can trip hundreds of times — an unmanaged DeviceRGB colour space
-fails once per colour operator, which produced 118 failures on this two-table
-document. A raw total measures document length more than conformance, and
-quoting one would overstate the result.
+Results are identical on macOS/arm64 and on Linux/x86_64 in CI.
 
-## What Chrome actually fails
+### On counting
 
-For PDF/A-2b, three rules:
+The table reports distinct ISO rules violated rather than raw failed-check
+counts.
+
+One rule can fail hundreds of times. An unmanaged DeviceRGB colour space fails
+once per colour operator, which produced 118 failures on this short document.
+Chrome's raw total at PDF/A-2b is 120 checks, but 118 of those come from that
+single rule, so the total says more about document length than conformance.
+
+Three rules is the honest number.
+
+## What Chrome fails
+
+Three rules at PDF/A-2b:
 
 | clause | requirement |
 |---|---|
-| 6.1.3 | file trailer must contain an `ID` (file identifier) |
+| 6.1.3 | file trailer must contain an `ID` |
 | 6.6.2.1 | Catalog must contain an XMP `Metadata` stream |
 | 6.2.4.3 | `DeviceRGB` requires a device-independent colour space or an OutputIntent |
 
-The third is the structural one. PDF/A demands colour management — an embedded
-output intent so colours are reproducible decades later. A browser renders for
-a screen and has no reason to carry an ICC profile into its print output. That
-is not an oversight to be patched; it follows from what a browser is for.
+The first two are bookkeeping. A post-processor can add a file identifier and an
+XMP packet without touching page content.
 
-**PDF/UA-1 is a different story, and worth being precise about.** Chrome fails
-on exactly one rule — the same missing XMP metadata stream — and it *does*
-emit a tagged structure tree. Chrome is close to PDF/UA-1 and far from PDF/A.
-Anyone claiming browsers "can't do accessible PDFs" is overstating it; the
-durable gap is archival conformance, not tagging.
+The third is harder. PDF/A requires colour management, because the format exists
+so a document renders the same way decades later. That means colour cannot be
+left to the device. You need an embedded output intent, an ICC profile that
+fixes what red means. A browser has no reason to carry one. Chromium renders for
+a screen, in the screen's colour space, and `--print-to-pdf` inherits that.
 
-## Why post-hoc conversion is not equivalent
+### PDF/UA is a different story
 
-The baseline levels (`1b`, `2b`, `3b`) are about file structure, and a
-converter can often fix those after the fact. The tagged levels (`1a`, `2a`,
-`UA-1`) require a semantic structure tree: headings marked as headings, table
-headers associated with their cells, a defined reading order.
+Chrome fails PDF/UA-1 on one rule, the same missing XMP metadata stream, and it
+does emit a tagged structure tree. Chrome is one metadata field short of
+PDF/UA-1 and nine rules short of PDF/A-1b.
 
-Once a page is rendered, that information is gone. A converter is reconstructing
-intent from visual output, which is why "generate then convert" pipelines are
-reliable for `2b` and unreliable for `2a`. A generator that still has the
-document model when it writes the PDF does not have that problem.
+Anyone claiming browsers cannot produce accessible PDFs is overstating it. I
+assumed that myself before running this. The real gap is archival conformance,
+not tagging.
+
+## Why conversion is not equivalent
+
+Baseline levels (1b, 2b, 3b) are about file structure, and a converter can often
+repair structure after the fact.
+
+The tagged levels (1a, 2a, UA-1) need a semantic structure tree: headings marked
+as headings, table headers associated with their cells, a defined reading order.
+Once a page is rendered, that information is gone. A converter has to infer
+intent from visual output, guessing that large bold text was a heading or that a
+top-row cell was a header. Sometimes the guess is correct. It is still a guess.
+
+A generator that still holds the document model when it writes the PDF does not
+have to guess. That is why generate-then-convert pipelines are reliable at 2b
+and unreliable at 2a.
 
 ## Reproducing
 
@@ -72,42 +92,46 @@ document model when it writes the PDF does not have that problem.
 docker build -t pdfa-benchmark . && docker run --rm pdfa-benchmark
 ```
 
-Or natively, if you have Chrome, `typst`, and `verapdf` on PATH:
+Or natively, if you have Chrome, `typst` and `verapdf` on PATH:
 
 ```bash
 python3 compare.py
 ```
 
-Engines that are not installed are skipped rather than failed. Raw output,
-including every violated rule, is written to `results/results.json`.
+Engines that are not installed are skipped rather than failing the run. Full
+output, including every violated rule, is written to `results/results.json`.
 
 ## Adding an engine
 
-`compare.py` has one `render_*` function per engine. Add yours, express the
-test document in its input format under `docs/`, and open a PR — results from
-wkhtmltopdf, WeasyPrint, Prince, LibreOffice and the commercial APIs would all
-make this more useful. Contradicting results are especially welcome; the value
-of this repo is that it can be checked.
+`compare.py` has one `render_*` function per engine. Add yours, express the test
+document in its input format under `docs/`, and open a PR.
+
+Results from wkhtmltopdf, WeasyPrint, Prince, LibreOffice and the commercial
+APIs would make this considerably more useful. PRs that contradict these results
+are welcome. A benchmark is only worth publishing if someone can check it.
 
 ## Continuous verification
 
 `.github/workflows/benchmark.yml` builds the image and runs the benchmark on
-every push, on pull requests, and monthly on a schedule. Results in
-`results/results.json` are regenerated by CI rather than pasted in by hand, so
-the table above cannot quietly go stale as Chrome and veraPDF move.
+every push, on pull requests, and monthly. The results in
+`results/results.json` are generated by CI rather than pasted in by hand, so the
+table above cannot go stale as Chrome and veraPDF change.
 
-CI also fails the build if an engine silently disappears from the image — a run
-that produced a plausible-looking table with one engine missing would be worse
-than a run that failed outright.
+CI also fails the build if an engine disappears from the image. A run that
+produced a plausible table with one engine missing would be worse than a run
+that failed outright.
 
 ## Method notes
 
-- Chrome exposes no PDF/A switch, so one `--print-to-pdf` output is judged
-  against every level. That is the only thing it can produce.
-- Typst is invoked with `--pdf-standard` per level and `--ignore-system-fonts`
-  for determinism.
-- Typst *refuses to compile* a conformance level when the document lacks the
-  required title, author, date or language, rather than emitting an invalid
-  file. Those appear as `COMPILE_REFUSED`, which is a pass-by-refusal, not a
-  silent failure — arguably the correct behaviour for a compliance tool.
-- veraPDF version and platform are recorded in `results/results.json`.
+Chrome has no PDF/A switch, so one `--print-to-pdf` output is judged against
+every level. That is the only thing it can produce.
+
+Typst is invoked with `--pdf-standard` per level and `--ignore-system-fonts` for
+determinism.
+
+Typst refuses to compile a conformance level when the document lacks the
+required title, author, date or language, rather than emitting an invalid file.
+That appears as `COMPILE_REFUSED`. It is a refusal, not a silent failure, and
+arguably the correct behaviour for a compliance tool.
+
+The veraPDF version and platform are recorded in `results/results.json`.
