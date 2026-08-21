@@ -2,10 +2,16 @@
 
 **Which PDF generators can actually produce conformant PDF/A and PDF/UA?**
 
-Not which ones claim to. Every output here is judged by
+Not which ones claim to. Every output is judged by
 [veraPDF](https://verapdf.org/), the veraPDF Consortium's reference validator
 for ISO 19005 and ISO 14289. No vendor's own conformance claim is trusted,
 including mine.
+
+**The result: headless Chrome is the outlier, not the norm.** Three of the four
+engines tested produce conformant PDF/A, including one that ships in Debian and
+one that is a pip install. Chrome fails every level. If you have read that
+"PDF APIs cannot do PDF/A", the accurate version is narrower and less
+convenient: *Chromium* cannot.
 
 <p align="center">
   <img src="results/matrix.svg" alt="Conformance matrix: each engine against each ISO standard" width="620">
@@ -32,10 +38,15 @@ including mine.
 
 ## Disclosure
 
-I built a Typst-based PDF API, and Typst does well in these results. That is a
-conflict of interest, so the whole harness is designed to be run against me:
-every version is pinned in a Dockerfile, the validator is third-party and free,
-and the raw veraPDF output is committed. Run it yourself.
+I built a Typst-based PDF API, so I had an obvious interest in Typst looking
+special here. It does not. WeasyPrint clears six of eight levels including
+PDF/UA-1 and the tagged PDF/A-2a, and LibreOffice clears every level it offers
+a switch for. The honest read of my own benchmark is that one-pass conformance
+is not rare, and the thing worth avoiding is specifically Chromium.
+
+That is the version worth publishing, and it is why the harness is built to be
+run against me: every version is pinned in a Dockerfile, the validator is
+third-party and free, and the raw veraPDF output is committed. Run it yourself.
 
 ```bash
 docker build -t pdfa-benchmark . && docker run --rm \
@@ -44,25 +55,33 @@ docker build -t pdfa-benchmark . && docker run --rm \
 
 ## What the numbers mean
 
-**Rules violated, not failed checks.** A single ISO rule can trip hundreds of
-times — an unmanaged DeviceRGB colour space fails once per colour operator — so
-a raw check count measures document length, not conformance. An earlier draft
-of this work quoted 132 failed checks for Chrome at PDF/A-2b. The honest figure
-is **3 distinct rules**. The larger number was not wrong so much as
+**Rules violated, not failed checks.** This run is the case in point. Chrome's
+PDF/A-2b failure is **3 distinct rules**, but one of them — clause 6.2.4.3,
+unmanaged DeviceRGB — trips **89 times**, once per colour operator. Quote the
+check count and Chrome "fails 91 checks"; add a paragraph to the test document
+and that number grows without Chrome getting any less conformant. An earlier
+draft of this work quoted 132. The larger number was not wrong so much as
 meaningless, and it is the kind of number a vendor quotes on purpose.
 
-**Chrome's failures are specific and mostly about colour.** Missing file
-identifier, missing XMP metadata, and DeviceRGB with no OutputIntent. A browser
-has no reason to carry colour management into its print output, which is why
-this is structural rather than a bug someone will fix.
+**Chrome's failures are structural, not bugs.** Missing file identifier
+(6.1.3), missing XMP metadata (6.6.2.1), and DeviceRGB with no OutputIntent
+(6.2.4.3). A browser has no reason to carry colour management into its print
+output, which is why this has not been fixed and will not be.
 
-**Accessibility is the closer race.** Chrome fails PDF/UA-1 on one rule and
-does emit a tag tree. Browsers are near PDF/UA and far from PDF/A. Anyone
-selling "browsers can't do accessible PDF" is overstating it; the durable gap
-is archival conformance.
+**Accessibility is the close race.** Chrome fails PDF/UA-1 on exactly one rule
+(clause 7.1) and does emit a tag tree. Browsers are near PDF/UA and far from
+PDF/A. Anyone selling "browsers cannot do accessible PDF" is overstating it;
+the durable gap is archival conformance, and specifically colour management.
 
-**`no switch` is a result too.** An engine with no way to request a standard is
-why the two-vendor generate-then-convert workaround exists at all.
+**WeasyPrint's two failures are narrow.** PDF/A-1a fails clause 6.8.3.4 and
+PDF/A-4 fails clause 6.7.3, one rule each. It clears PDF/A-2a — a tagged level
+— which is the interesting part: building a real tag tree at generation time is
+not the hard problem. Reconstructing one *after* rendering is, which is why the
+generate-then-convert workaround struggles exactly where this does not.
+
+**`no switch` is a result too.** LibreOffice exports only the `b` levels; the
+`a` and `u` levels have no setting at all. An engine with no way to request a
+standard is why the two-vendor workaround exists.
 
 ## Engines
 
