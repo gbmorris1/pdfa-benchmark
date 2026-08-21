@@ -10,6 +10,7 @@ Engines are skipped, not failed, when not installed.
 """
 
 import argparse
+import hashlib
 import json
 import re
 import os
@@ -89,6 +90,11 @@ def find_typst():
         (p for p in [os.path.join(HERE, "bin", "typst"),
                      os.path.join(HERE, "..", "typstapi", "bin", "typst")]
          if os.path.exists(p)), None)
+
+
+def file_digest(path):
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:16]
 
 
 def engine_version(binary, *args):
@@ -284,6 +290,7 @@ def main():
                 found[key], *VERSION_ARGS.get(key, ("--version",)))
 
     work = tempfile.mkdtemp()
+    digests = {}
     for label, flavour in FLAVOURS:
         row = {}
 
@@ -313,6 +320,8 @@ def main():
             verdict, rules = validate(verapdf, out, flavour)
             row[key] = {"verdict": verdict, "rules_violated": len(rules),
                         "rules": rules}
+            if render is not None:
+                digests.setdefault(key, {})[label] = file_digest(out)
 
         report["results"][label] = row
 
@@ -323,6 +332,23 @@ def main():
             return f"{name}: {v['verdict']} ({n} rule{'' if n == 1 else 's'})"
 
         print(f"  {label:<10} " + "   ".join(cell(k, v) for k, v in row.items()))
+
+    # An engine asked for two different standards should not return the same
+    # bytes twice: the declared conformance level lives in the XMP metadata, so
+    # identical output means the request did not reach the exporter. This is
+    # the failure that looks like a real result -- a plain PDF recorded as
+    # "engine fails PDF/A" when the engine was never actually asked.
+    report["warnings"] = warnings = []
+    for key, per_flavour in digests.items():
+        seen = {}
+        for label, digest in per_flavour.items():
+            seen.setdefault(digest, []).append(label)
+        for shared in (v for v in seen.values() if len(v) > 1):
+            warnings.append(
+                f"{key}: identical output for {', '.join(shared)} -- the "
+                f"conformance request may have been ignored")
+    for w in warnings:
+        print(f"  WARNING  {w}")
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as f:
