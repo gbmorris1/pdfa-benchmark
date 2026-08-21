@@ -49,7 +49,7 @@ jobs:
 
           # A run where an engine silently vanished is worse than a failing
           # build, because the table would still look plausible.
-          for required in ("chrome", "typst"):
+          for required in ("chrome", "typst", "weasyprint", "libreoffice"):
               if required not in engines:
                   sys.exit(f"'{required}' produced no results -- engine missing "
                            f"from the image, not a genuine benchmark outcome")
@@ -67,13 +67,17 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           cp out/results.json results/results.json
-          if git diff --quiet results/results.json; then
+          # The SVG and the README table are generated from the JSON, so they
+          # cannot disagree with it. Regenerating here is what stops the
+          # published figures going stale between monthly runs.
+          python3 matrix.py
+          if git diff --quiet results/ README.md; then
             echo "results unchanged"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/results.json
+          git add results/results.json results/matrix.svg README.md
           git commit -m "ci: refresh benchmark results"
           git push
 

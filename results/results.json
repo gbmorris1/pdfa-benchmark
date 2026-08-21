@@ -1,10 +1,18 @@
 {
- "generated": "2026-08-18",
- "platform": "Linux x86_64",
+ "generated": "2026-08-21",
+ "platform": "Darwin arm64",
  "validator": "veraPDF 1.30.2",
  "engines": {
-  "chrome": "/usr/bin/chromium",
-  "typst": "/usr/local/bin/typst"
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "typst": "/Users/gmorris/Claude/pdfa-benchmark/../typstapi/bin/typst",
+  "weasyprint": "not installed (skipped)",
+  "libreoffice": "not installed (skipped)"
+ },
+ "labels": {
+  "chrome": "Headless Chrome",
+  "typst": "Typst",
+  "weasyprint": "WeasyPrint",
+  "libreoffice": "LibreOffice"
  },
  "results": {
   "PDF/A-1b": {
@@ -13,9 +21,19 @@
     "rules_violated": 9,
     "rules": [
      {
-      "clause": "6.1.3",
-      "test": 1,
+      "clause": "6.7.3",
+      "test": 6,
       "failed_checks": 1
+     },
+     {
+      "clause": "6.2.3.3",
+      "test": 1,
+      "failed_checks": 118
+     },
+     {
+      "clause": "6.3.5",
+      "test": 3,
+      "failed_checks": 4
      },
      {
       "clause": "6.7.2",
@@ -23,24 +41,9 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.7.3",
-      "test": 6,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.3.5",
-      "test": 3,
-      "failed_checks": 3
-     },
-     {
-      "clause": "6.7.3",
-      "test": 8,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.2.3.3",
+      "clause": "6.1.3",
       "test": 1,
-      "failed_checks": 89
+      "failed_checks": 1
      },
      {
       "clause": "6.7.3",
@@ -50,6 +53,11 @@
      {
       "clause": "6.7.3",
       "test": 2,
+      "failed_checks": 1
+     },
+     {
+      "clause": "6.7.3",
+      "test": 8,
       "failed_checks": 1
      },
      {
@@ -76,14 +84,9 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.2.3.3",
-      "test": 1,
-      "failed_checks": 89
-     },
-     {
-      "clause": "6.7.3",
-      "test": 6,
-      "failed_checks": 1
+      "clause": "6.3.5",
+      "test": 3,
+      "failed_checks": 4
      },
      {
       "clause": "6.7.3",
@@ -92,18 +95,8 @@
      },
      {
       "clause": "6.7.3",
-      "test": 2,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.7.3",
       "test": 1,
       "failed_checks": 1
-     },
-     {
-      "clause": "6.3.5",
-      "test": 3,
-      "failed_checks": 3
      },
      {
       "clause": "6.1.3",
@@ -113,6 +106,21 @@
      {
       "clause": "6.7.3",
       "test": 7,
+      "failed_checks": 1
+     },
+     {
+      "clause": "6.7.3",
+      "test": 2,
+      "failed_checks": 1
+     },
+     {
+      "clause": "6.2.3.3",
+      "test": 1,
+      "failed_checks": 118
+     },
+     {
+      "clause": "6.7.3",
+      "test": 6,
       "failed_checks": 1
      }
     ]
@@ -129,9 +137,9 @@
     "rules_violated": 3,
     "rules": [
      {
-      "clause": "6.2.4.3",
-      "test": 2,
-      "failed_checks": 89
+      "clause": "6.1.3",
+      "test": 1,
+      "failed_checks": 1
      },
      {
       "clause": "6.6.2.1",
@@ -139,9 +147,9 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.1.3",
-      "test": 1,
-      "failed_checks": 1
+      "clause": "6.2.4.3",
+      "test": 2,
+      "failed_checks": 118
      }
     ]
    },
@@ -157,11 +165,6 @@
     "rules_violated": 3,
     "rules": [
      {
-      "clause": "6.2.4.3",
-      "test": 2,
-      "failed_checks": 89
-     },
-     {
       "clause": "6.6.2.1",
       "test": 1,
       "failed_checks": 1
@@ -170,6 +173,11 @@
       "clause": "6.1.3",
       "test": 1,
       "failed_checks": 1
+     },
+     {
+      "clause": "6.2.4.3",
+      "test": 2,
+      "failed_checks": 118
      }
     ]
    },
@@ -185,19 +193,19 @@
     "rules_violated": 3,
     "rules": [
      {
-      "clause": "6.6.2.1",
+      "clause": "6.1.3",
       "test": 1,
       "failed_checks": 1
      },
      {
-      "clause": "6.1.3",
+      "clause": "6.6.2.1",
       "test": 1,
       "failed_checks": 1
      },
      {
       "clause": "6.2.4.3",
       "test": 2,
-      "failed_checks": 89
+      "failed_checks": 118
      }
     ]
    },
@@ -220,7 +228,7 @@
      {
       "clause": "6.2.4.3",
       "test": 2,
-      "failed_checks": 89
+      "failed_checks": 118
      },
      {
       "clause": "6.1.3",
@@ -241,13 +249,13 @@
     "rules_violated": 6,
     "rules": [
      {
-      "clause": "6.1.2",
-      "test": 1,
+      "clause": "6.1.3",
+      "test": 5,
       "failed_checks": 1
      },
      {
-      "clause": "6.1.3",
-      "test": 5,
+      "clause": "6.1.2",
+      "test": 1,
       "failed_checks": 1
      },
      {
@@ -263,7 +271,7 @@
      {
       "clause": "6.2.4.3",
       "test": 2,
-      "failed_checks": 89
+      "failed_checks": 118
      },
      {
       "clause": "6.1.3",

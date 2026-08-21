@@ -1,5 +1,8 @@
-# Fully reproducible: Chrome, Typst and veraPDF pinned in one image so the
+# Fully reproducible: every engine and veraPDF pinned in one image so the
 # comparison does not depend on what happens to be installed locally.
+#
+# LibreOffice roughly triples the image size. That is the price of testing what
+# enterprise document pipelines actually run rather than only what is small.
 FROM debian:bookworm-slim
 
 ARG TYPST_VERSION=v0.15.1
@@ -8,6 +11,8 @@ ARG VERAPDF_URL=https://software.verapdf.org/rel/verapdf-installer.zip
 RUN apt-get update && apt-get install -y --no-install-recommends \
       curl xz-utils unzip ca-certificates python3 default-jre-headless \
       chromium fonts-liberation \
+      weasyprint \
+      libreoffice-writer \
  && rm -rf /var/lib/apt/lists/*
 
 # Typst
@@ -38,6 +43,8 @@ RUN curl -fsSL "$VERAPDF_URL" -o /tmp/v.zip && unzip -q /tmp/v.zip -d /tmp/v \
  && rm -rf /tmp/v /tmp/v.zip
 
 ENV CHROME_BIN=/usr/bin/chromium
+# LibreOffice refuses to start without a writable profile directory.
+ENV HOME=/tmp
 WORKDIR /bench
 COPY compare.py .
 COPY docs/ docs/

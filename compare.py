@@ -32,9 +32,31 @@ FLAVOURS = [
     ("PDF/A-3b", "3b"), ("PDF/A-4", "4"), ("PDF/UA-1", "ua1"),
 ]
 
+# Per-engine spelling of each ISO flavour. An engine whose value is None for a
+# flavour is asked to produce it anyway and expected to refuse; an engine with
+# no map at all (Chrome) has no conformance switch, so one render is judged
+# against every flavour.
 TYPST_STANDARD = {
     "1b": "a-1b", "1a": "a-1a", "2b": "a-2b", "2u": "a-2u",
     "2a": "a-2a", "3b": "a-3b", "4": "a-4", "ua1": "ua-1",
+}
+
+# WeasyPrint advertises these variants but documents that output "is not
+# guaranteed to be valid" and that checking conformance is the caller's job.
+# That disclaimer is precisely what this harness adjudicates.
+WEASY_VARIANT = {
+    "1b": "pdf/a-1b", "1a": "pdf/a-1a", "2b": "pdf/a-2b", "2u": "pdf/a-2u",
+    "2a": "pdf/a-2a", "3b": "pdf/a-3b", "4": "pdf/a-4b", "ua1": "pdf/ua-1",
+}
+
+# LibreOffice exposes PDF/A through SelectPdfVersion (1/2/3 = A-1b/A-2b/A-3b)
+# and PDF/UA through a separate boolean. It has no notion of the 'a' or 'u'
+# levels, so those are left unmapped rather than faked.
+LO_FILTER = {
+    "1b": '{"SelectPdfVersion":{"type":"long","value":1}}',
+    "2b": '{"SelectPdfVersion":{"type":"long","value":2}}',
+    "3b": '{"SelectPdfVersion":{"type":"long","value":3}}',
+    "ua1": '{"PDFUACompliance":{"type":"boolean","value":true}}',
 }
 
 
@@ -59,6 +81,16 @@ def find_typst():
     return which("typst") or next(
         (p for p in [os.path.join(HERE, "bin", "typst"),
                      os.path.join(HERE, "..", "typstapi", "bin", "typst")]
+         if os.path.exists(p)), None)
+
+
+def find_weasyprint():
+    return which("weasyprint")
+
+
+def find_libreoffice():
+    return which("soffice", "libreoffice") or next(
+        (p for p in ["/Applications/LibreOffice.app/Contents/MacOS/soffice"]
          if os.path.exists(p)), None)
 
 
@@ -129,12 +161,57 @@ def render_typst(typst, out, flavour):
     return r.returncode == 0 and os.path.exists(out)
 
 
+def render_weasyprint(weasyprint, out, flavour):
+    """WeasyPrint is not Chromium: it keeps a document model, so unlike a
+    browser it has something left to build a tag tree from."""
+    variant = WEASY_VARIANT.get(flavour)
+    if variant is None:
+        return False
+    r = subprocess.run(
+        [weasyprint, "--pdf-variant", variant,
+         os.path.join(DOCS, "document.html"), out],
+        capture_output=True, timeout=180)
+    return r.returncode == 0 and os.path.exists(out)
+
+
+def render_libreoffice(soffice, out, flavour):
+    """LibreOffice names its output after the input, so it renders into a
+    scratch directory and the result is moved into place."""
+    data = LO_FILTER.get(flavour)
+    if data is None:
+        return False
+    outdir = tempfile.mkdtemp()
+    env = dict(os.environ, HOME=outdir)   # LO needs a writable profile dir
+    r = subprocess.run(
+        [soffice, "--headless", "--norestore", "--convert-to",
+         "pdf:writer_pdf_Export:" + data, "--outdir", outdir,
+         os.path.join(DOCS, "document.html")],
+        capture_output=True, timeout=300, env=env)
+    produced = os.path.join(outdir, "document.pdf")
+    if r.returncode != 0 or not os.path.exists(produced):
+        return False
+    shutil.move(produced, out)
+    return True
+
+
+#: key, human label, finder, renderer, per-flavour map.
+#: A ``None`` map means the engine has no conformance switch at all, so a
+#: single render is validated against every flavour.
+ENGINES = [
+    ("chrome",      "Headless Chrome", find_chrome,      None,               None),
+    ("typst",       "Typst",           find_typst,       render_typst,       TYPST_STANDARD),
+    ("weasyprint",  "WeasyPrint",      find_weasyprint,  render_weasyprint,  WEASY_VARIANT),
+    ("libreoffice", "LibreOffice",     find_libreoffice, render_libreoffice, LO_FILTER),
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "results", "results.json"))
     args = ap.parse_args()
 
-    chrome, typst, verapdf = find_chrome(), find_typst(), find_verapdf()
+    found = {key: finder() for key, _, finder, _, _ in ENGINES}
+    verapdf = find_verapdf()
     if not verapdf:
         sys.exit("veraPDF not found. See README for install, or use Docker.")
 
@@ -144,53 +221,60 @@ def main():
                  f"It is a JVM wrapper -- check that Java is installed and on "
                  f"PATH, or use Docker, which pins everything.")
 
-    if not (chrome or typst):
-        sys.exit("no rendering engines found. Install Chrome and/or typst, "
-                 "or use Docker.")
+    if not any(found.values()):
+        sys.exit("no rendering engines found. Install at least one, or use "
+                 "Docker, which pins all four.")
 
     report = {
         "generated": time.strftime("%Y-%m-%d"),
         "platform": f"{platform.system()} {platform.machine()}",
         "validator": version,
-        "engines": {}, "results": {},
+        "engines": {}, "labels": {}, "results": {},
     }
+    for key, label, _, _, _ in ENGINES:
+        report["engines"][key] = found[key] or "not installed (skipped)"
+        report["labels"][key] = label
 
     work = tempfile.mkdtemp()
-    for engine, found in (("chrome", chrome), ("typst", typst)):
-        report["engines"][engine] = found or "not installed (skipped)"
-
     for label, flavour in FLAVOURS:
         row = {}
 
-        if chrome:
-            out = os.path.join(work, f"chrome-{flavour}.pdf")
-            # One Chrome render is reused: it has no conformance switch, so the
-            # same file is judged against every flavour.
-            if not os.path.exists(out):
-                render_chrome(chrome, out)
-            if os.path.exists(out):
-                verdict, rules = validate(verapdf, out, flavour)
-                row["chrome"] = {"verdict": verdict, "rules_violated": len(rules),
-                                 "rules": rules}
+        for key, _, _, render, variants in ENGINES:
+            binary = found[key]
+            if not binary:
+                continue
+            out = os.path.join(work, f"{key}-{flavour}.pdf")
 
-        if typst:
-            out = os.path.join(work, f"typst-{flavour}.pdf")
-            if render_typst(typst, out, flavour):
-                verdict, rules = validate(verapdf, out, flavour)
-                row["typst"] = {"verdict": verdict, "rules_violated": len(rules),
-                                "rules": rules}
-            else:
-                row["typst"] = {"verdict": "COMPILE_REFUSED", "rules_violated": None}
+            if render is None:
+                # No conformance switch: render once, judge against everything.
+                shared = os.path.join(work, f"{key}-shared.pdf")
+                if not os.path.exists(shared):
+                    render_chrome(binary, shared)
+                if not os.path.exists(shared):
+                    continue
+                out = shared
+            elif variants.get(flavour) is None:
+                # The engine has no spelling for this standard. Recording that
+                # is a real result: it is why the two-vendor workaround exists.
+                row[key] = {"verdict": "UNSUPPORTED", "rules_violated": None}
+                continue
+            elif not render(binary, out, flavour):
+                row[key] = {"verdict": "REFUSED", "rules_violated": None}
+                continue
+
+            verdict, rules = validate(verapdf, out, flavour)
+            row[key] = {"verdict": verdict, "rules_violated": len(rules),
+                        "rules": rules}
 
         report["results"][label] = row
+
         def cell(name, v):
             n = v["rules_violated"]
             if n is None:
                 return f"{name}: {v['verdict']}"
             return f"{name}: {v['verdict']} ({n} rule{'' if n == 1 else 's'})"
 
-        cells = "   ".join(cell(k, v) for k, v in row.items())
-        print(f"  {label:<10} {cells}")
+        print(f"  {label:<10} " + "   ".join(cell(k, v) for k, v in row.items()))
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as f:
