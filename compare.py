@@ -207,22 +207,35 @@ def render_weasyprint(weasyprint, out, flavour):
 
 def render_libreoffice(soffice, out, flavour):
     """LibreOffice names its output after the input, so it renders into a
-    scratch directory and the result is moved into place."""
+    scratch directory and the result is moved into place.
+
+    Two export filters are tried. LibreOffice opens HTML in its Writer/Web
+    module, whose filter is ``writer_web_pdf_Export``; ``writer_pdf_Export`` is
+    the one for native Writer documents. Which one applies to an HTML input
+    varies by build, and picking the wrong one fails quietly -- LibreOffice can
+    exit 0 having ignored the FilterData entirely, which would publish a plain
+    PDF as though the engine had refused PDF/A. Trying both is cheaper than
+    being wrong in that direction.
+    """
     data = LO_FILTER.get(flavour)
     if data is None:
         return False
-    outdir = tempfile.mkdtemp()
-    env = dict(os.environ, HOME=outdir)   # LO needs a writable profile dir
-    r = subprocess.run(
-        [soffice, "--headless", "--norestore", "--convert-to",
-         "pdf:writer_pdf_Export:" + data, "--outdir", outdir,
-         os.path.join(DOCS, "document.html")],
-        capture_output=True, timeout=300, env=env)
-    produced = os.path.join(outdir, "document.pdf")
-    if r.returncode != 0 or not os.path.exists(produced):
-        return False
-    shutil.move(produced, out)
-    return True
+    src = os.path.join(DOCS, "document.html")
+    for filt in ("writer_web_pdf_Export", "writer_pdf_Export"):
+        outdir = tempfile.mkdtemp()
+        env = dict(os.environ, HOME=outdir)   # LO needs a writable profile dir
+        try:
+            r = subprocess.run(
+                [soffice, "--headless", "--norestore", "--convert-to",
+                 f"pdf:{filt}:{data}", "--outdir", outdir, src],
+                capture_output=True, timeout=300, env=env)
+        except subprocess.SubprocessError:
+            continue
+        produced = os.path.join(outdir, "document.pdf")
+        if r.returncode == 0 and os.path.exists(produced):
+            shutil.move(produced, out)
+            return True
+    return False
 
 
 #: key, human label, finder, renderer, per-flavour map.
