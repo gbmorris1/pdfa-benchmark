@@ -13,16 +13,16 @@ including mine.
 
 <!-- BEGIN RESULTS -->
 
-| Standard | Headless Chrome | Typst |
-|---|---|---|
-| PDF/A-1b | **FAIL**, 9 rules | **PASS** |
-| PDF/A-1a | **FAIL**, 9 rules | **PASS** |
-| PDF/A-2b | **FAIL**, 3 rules | **PASS** |
-| PDF/A-2u | **FAIL**, 3 rules | **PASS** |
-| PDF/A-2a | **FAIL**, 3 rules | **PASS** |
-| PDF/A-3b | **FAIL**, 3 rules | **PASS** |
-| PDF/A-4 | **FAIL**, 6 rules | **PASS** |
-| PDF/UA-1 | **FAIL**, 1 rule | **PASS** |
+| Standard | Headless Chrome | Typst | WeasyPrint | LibreOffice |
+|---|---|---|---|---|
+| PDF/A-1b | **FAIL**, 9 rules | **PASS** | **PASS** | **PASS** |
+| PDF/A-1a | **FAIL**, 9 rules | **PASS** | **FAIL**, 1 rule | **no switch** |
+| PDF/A-2b | **FAIL**, 3 rules | **PASS** | **PASS** | **PASS** |
+| PDF/A-2u | **FAIL**, 3 rules | **PASS** | **PASS** | **no switch** |
+| PDF/A-2a | **FAIL**, 3 rules | **PASS** | **PASS** | **no switch** |
+| PDF/A-3b | **FAIL**, 3 rules | **PASS** | **PASS** | **PASS** |
+| PDF/A-4 | **FAIL**, 6 rules | **PASS** | **FAIL**, 1 rule | **no switch** |
+| PDF/UA-1 | **FAIL**, 1 rule | **PASS** | **PASS** | **PASS** |
 
 <!-- END RESULTS -->
 

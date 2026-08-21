@@ -1,48 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="408" height="464" viewBox="0 0 408 464" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-<rect width="408" height="464" rx="10" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="464" viewBox="0 0 644 464" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="644" height="464" rx="10" fill="#ffffff"/>
 <text x="211" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">Headless Chrome</text>
 <text x="329" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">Typst</text>
-<line x1="20" y1="64" x2="388" y2="64" stroke="#e2e2e2" stroke-width="1"/>
+<text x="447" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">WeasyPrint</text>
+<text x="565" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">LibreOffice</text>
+<line x1="20" y1="64" x2="624" y2="64" stroke="#e2e2e2" stroke-width="1"/>
 <text x="20" y="100" font-size="13" font-weight="500" fill="#1a1a1a">PDF/A-1b</text>
 <rect x="157" y="80" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="105" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">9 rules</text>
 <rect x="275" y="80" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="393" y="80" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="447" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="511" y="80" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="565" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
 <text x="20" y="140" font-size="13" font-weight="500" fill="#1a1a1a">PDF/A-1a</text>
 <rect x="157" y="120" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="145" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">9 rules</text>
 <rect x="275" y="120" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="393" y="120" width="108" height="31" rx="5" fill="#fdeaea"/>
+<text x="447" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="447" y="145" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">1 rule</text>
+<rect x="511" y="120" width="108" height="31" rx="5" fill="#f4f4f4"/>
+<text x="565" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#8a8a8a">no switch</text>
 <text x="20" y="180" font-size="13" font-weight="500" fill="#1a1a1a">PDF/A-2b</text>
 <rect x="157" y="160" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="185" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">3 rules</text>
 <rect x="275" y="160" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="393" y="160" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="447" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="511" y="160" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="565" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
 <text x="20" y="220" font-size="13" font-weight="500" fill="#1a1a1a">PDF/A-2u</text>
 <rect x="157" y="200" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="225" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">3 rules</text>
 <rect x="275" y="200" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="393" y="200" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="447" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="511" y="200" width="108" height="31" rx="5" fill="#f4f4f4"/>
+<text x="565" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#8a8a8a">no switch</text>
 <text x="20" y="260" font-size="13" font-weight="500" fill="#1a1a1a">PDF/A-2a</text>
 <rect x="157" y="240" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="265" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">3 rules</text>
 <rect x="275" y="240" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="393" y="240" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="447" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="511" y="240" width="108" height="31" rx="5" fill="#f4f4f4"/>
+<text x="565" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#8a8a8a">no switch</text>
 <text x="20" y="300" font-size="13" font-weight="500" fill="#1a1a1a">PDF/A-3b</text>
 <rect x="157" y="280" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="305" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">3 rules</text>
 <rect x="275" y="280" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="393" y="280" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="447" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="511" y="280" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="565" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
 <text x="20" y="340" font-size="13" font-weight="500" fill="#1a1a1a">PDF/A-4</text>
 <rect x="157" y="320" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="345" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">6 rules</text>
 <rect x="275" y="320" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="393" y="320" width="108" height="31" rx="5" fill="#fdeaea"/>
+<text x="447" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="447" y="345" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">1 rule</text>
+<rect x="511" y="320" width="108" height="31" rx="5" fill="#f4f4f4"/>
+<text x="565" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#8a8a8a">no switch</text>
 <text x="20" y="380" font-size="13" font-weight="500" fill="#1a1a1a">PDF/UA-1</text>
 <rect x="157" y="360" width="108" height="31" rx="5" fill="#fdeaea"/>
 <text x="211" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#a51b1b">FAIL</text><text x="211" y="385" text-anchor="middle" font-size="10" fill="#a51b1b" opacity="0.85">1 rule</text>
 <rect x="275" y="360" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="329" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
-<text x="20" y="434" font-size="11" fill="#6b6b6b">veraPDF 1.30.2 · Darwin arm64 · generated 2026-08-21</text>
-<text x="20" y="448" font-size="10" fill="#6b6b6b">Google Chrome 151.0.7922.172 · typst 0.15.1 (9dfd3a08)</text>
+<rect x="393" y="360" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="447" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<rect x="511" y="360" width="108" height="31" rx="5" fill="#e7f5ec"/>
+<text x="565" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
+<text x="20" y="434" font-size="11" fill="#6b6b6b">veraPDF 1.30.2 · Linux x86_64 · generated 2026-08-21</text>
+<text x="20" y="448" font-size="10" fill="#6b6b6b">Chromium 151.0.7922.137 built on Debian GNU/Linux 12 (bookworm) · typst 0.15.1 (9dfd3a08) · WeasyPrint version 69.0 · LibreOffice 7.4.7.2 40(Build:2)</text>
 </svg>

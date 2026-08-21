@@ -1,12 +1,12 @@
 {
  "generated": "2026-08-21",
- "platform": "Darwin arm64",
+ "platform": "Linux x86_64",
  "validator": "veraPDF 1.30.2",
  "engines": {
-  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "typst": "/Users/gmorris/Claude/pdfa-benchmark/../typstapi/bin/typst",
-  "weasyprint": "not installed (skipped)",
-  "libreoffice": "not installed (skipped)"
+  "chrome": "/usr/bin/chromium",
+  "typst": "/usr/local/bin/typst",
+  "weasyprint": "/usr/local/bin/weasyprint",
+  "libreoffice": "/usr/bin/soffice"
  },
  "labels": {
   "chrome": "Headless Chrome",
@@ -21,19 +21,9 @@
     "rules_violated": 9,
     "rules": [
      {
-      "clause": "6.7.3",
-      "test": 6,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.2.3.3",
+      "clause": "6.1.3",
       "test": 1,
-      "failed_checks": 118
-     },
-     {
-      "clause": "6.3.5",
-      "test": 3,
-      "failed_checks": 4
+      "failed_checks": 1
      },
      {
       "clause": "6.7.2",
@@ -41,9 +31,24 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.1.3",
-      "test": 1,
+      "clause": "6.7.3",
+      "test": 6,
       "failed_checks": 1
+     },
+     {
+      "clause": "6.3.5",
+      "test": 3,
+      "failed_checks": 3
+     },
+     {
+      "clause": "6.7.3",
+      "test": 8,
+      "failed_checks": 1
+     },
+     {
+      "clause": "6.2.3.3",
+      "test": 1,
+      "failed_checks": 89
      },
      {
       "clause": "6.7.3",
@@ -57,17 +62,22 @@
      },
      {
       "clause": "6.7.3",
-      "test": 8,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.7.3",
       "test": 1,
       "failed_checks": 1
      }
     ]
    },
    "typst": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "weasyprint": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "libreoffice": {
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
@@ -84,9 +94,14 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.3.5",
-      "test": 3,
-      "failed_checks": 4
+      "clause": "6.2.3.3",
+      "test": 1,
+      "failed_checks": 89
+     },
+     {
+      "clause": "6.7.3",
+      "test": 6,
+      "failed_checks": 1
      },
      {
       "clause": "6.7.3",
@@ -95,8 +110,18 @@
      },
      {
       "clause": "6.7.3",
+      "test": 2,
+      "failed_checks": 1
+     },
+     {
+      "clause": "6.7.3",
       "test": 1,
       "failed_checks": 1
+     },
+     {
+      "clause": "6.3.5",
+      "test": 3,
+      "failed_checks": 3
      },
      {
       "clause": "6.1.3",
@@ -107,21 +132,6 @@
       "clause": "6.7.3",
       "test": 7,
       "failed_checks": 1
-     },
-     {
-      "clause": "6.7.3",
-      "test": 2,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.2.3.3",
-      "test": 1,
-      "failed_checks": 118
-     },
-     {
-      "clause": "6.7.3",
-      "test": 6,
-      "failed_checks": 1
      }
     ]
    },
@@ -129,6 +139,21 @@
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
+   },
+   "weasyprint": {
+    "verdict": "FAIL",
+    "rules_violated": 1,
+    "rules": [
+     {
+      "clause": "6.8.3.4",
+      "test": 1,
+      "failed_checks": 2
+     }
+    ]
+   },
+   "libreoffice": {
+    "verdict": "UNSUPPORTED",
+    "rules_violated": null
    }
   },
   "PDF/A-2b": {
@@ -137,9 +162,9 @@
     "rules_violated": 3,
     "rules": [
      {
-      "clause": "6.1.3",
-      "test": 1,
-      "failed_checks": 1
+      "clause": "6.2.4.3",
+      "test": 2,
+      "failed_checks": 89
      },
      {
       "clause": "6.6.2.1",
@@ -147,13 +172,23 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.2.4.3",
-      "test": 2,
-      "failed_checks": 118
+      "clause": "6.1.3",
+      "test": 1,
+      "failed_checks": 1
      }
     ]
    },
    "typst": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "weasyprint": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "libreoffice": {
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
@@ -165,6 +200,11 @@
     "rules_violated": 3,
     "rules": [
      {
+      "clause": "6.2.4.3",
+      "test": 2,
+      "failed_checks": 89
+     },
+     {
       "clause": "6.6.2.1",
       "test": 1,
       "failed_checks": 1
@@ -173,11 +213,6 @@
       "clause": "6.1.3",
       "test": 1,
       "failed_checks": 1
-     },
-     {
-      "clause": "6.2.4.3",
-      "test": 2,
-      "failed_checks": 118
      }
     ]
    },
@@ -185,6 +220,15 @@
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
+   },
+   "weasyprint": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "libreoffice": {
+    "verdict": "UNSUPPORTED",
+    "rules_violated": null
    }
   },
   "PDF/A-2a": {
@@ -193,19 +237,19 @@
     "rules_violated": 3,
     "rules": [
      {
-      "clause": "6.1.3",
+      "clause": "6.6.2.1",
       "test": 1,
       "failed_checks": 1
      },
      {
-      "clause": "6.6.2.1",
+      "clause": "6.1.3",
       "test": 1,
       "failed_checks": 1
      },
      {
       "clause": "6.2.4.3",
       "test": 2,
-      "failed_checks": 118
+      "failed_checks": 89
      }
     ]
    },
@@ -213,6 +257,15 @@
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
+   },
+   "weasyprint": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "libreoffice": {
+    "verdict": "UNSUPPORTED",
+    "rules_violated": null
    }
   },
   "PDF/A-3b": {
@@ -228,7 +281,7 @@
      {
       "clause": "6.2.4.3",
       "test": 2,
-      "failed_checks": 118
+      "failed_checks": 89
      },
      {
       "clause": "6.1.3",
@@ -241,6 +294,16 @@
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
+   },
+   "weasyprint": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "libreoffice": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
    }
   },
   "PDF/A-4": {
@@ -249,13 +312,13 @@
     "rules_violated": 6,
     "rules": [
      {
-      "clause": "6.1.3",
-      "test": 5,
+      "clause": "6.1.2",
+      "test": 1,
       "failed_checks": 1
      },
      {
-      "clause": "6.1.2",
-      "test": 1,
+      "clause": "6.1.3",
+      "test": 5,
       "failed_checks": 1
      },
      {
@@ -271,7 +334,7 @@
      {
       "clause": "6.2.4.3",
       "test": 2,
-      "failed_checks": 118
+      "failed_checks": 89
      },
      {
       "clause": "6.1.3",
@@ -284,6 +347,21 @@
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
+   },
+   "weasyprint": {
+    "verdict": "FAIL",
+    "rules_violated": 1,
+    "rules": [
+     {
+      "clause": "6.7.3",
+      "test": 3,
+      "failed_checks": 1
+     }
+    ]
+   },
+   "libreoffice": {
+    "verdict": "UNSUPPORTED",
+    "rules_violated": null
    }
   },
   "PDF/UA-1": {
@@ -302,11 +380,23 @@
     "verdict": "PASS",
     "rules_violated": 0,
     "rules": []
+   },
+   "weasyprint": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
+   },
+   "libreoffice": {
+    "verdict": "PASS",
+    "rules_violated": 0,
+    "rules": []
    }
   }
  },
  "versions": {
-  "chrome": "Google Chrome 151.0.7922.172",
-  "typst": "typst 0.15.1 (9dfd3a08)"
+  "chrome": "Chromium 151.0.7922.137 built on Debian GNU/Linux 12 (bookworm)",
+  "typst": "typst 0.15.1 (9dfd3a08)",
+  "weasyprint": "WeasyPrint version 69.0",
+  "libreoffice": "LibreOffice 7.4.7.2 40(Build:2)"
  }
 }
