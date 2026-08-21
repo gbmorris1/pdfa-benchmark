@@ -304,5 +304,9 @@
     "rules": []
    }
   }
+ },
+ "versions": {
+  "chrome": "Google Chrome 151.0.7922.172",
+  "typst": "typst 0.15.1 (9dfd3a08)"
  }
 }

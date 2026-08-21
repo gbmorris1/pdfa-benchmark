@@ -44,19 +44,26 @@ TYPST_STANDARD = {
 # WeasyPrint advertises these variants but documents that output "is not
 # guaranteed to be valid" and that checking conformance is the caller's job.
 # That disclaimer is precisely what this harness adjudicates.
+# Note "4": WeasyPrint offers no plain pdf/a-4, only a-4e, a-4f and a-4u.
+# PDF/A-4U is a conformance level of PDF/A-4, so it is substituted rather than
+# recorded as unsupported. That is the reading most generous to WeasyPrint,
+# which is the right way to resolve an ambiguity in a benchmark whose author
+# ships a competitor.
 WEASY_VARIANT = {
     "1b": "pdf/a-1b", "1a": "pdf/a-1a", "2b": "pdf/a-2b", "2u": "pdf/a-2u",
-    "2a": "pdf/a-2a", "3b": "pdf/a-3b", "4": "pdf/a-4b", "ua1": "pdf/ua-1",
+    "2a": "pdf/a-2a", "3b": "pdf/a-3b", "4": "pdf/a-4u", "ua1": "pdf/ua-1",
 }
 
 # LibreOffice exposes PDF/A through SelectPdfVersion (1/2/3 = A-1b/A-2b/A-3b)
 # and PDF/UA through a separate boolean. It has no notion of the 'a' or 'u'
 # levels, so those are left unmapped rather than faked.
+# Values are quoted even for long/boolean: that is the form LibreOffice's own
+# CLI documentation uses, and its parser is fussier than JSON about it.
 LO_FILTER = {
-    "1b": '{"SelectPdfVersion":{"type":"long","value":1}}',
-    "2b": '{"SelectPdfVersion":{"type":"long","value":2}}',
-    "3b": '{"SelectPdfVersion":{"type":"long","value":3}}',
-    "ua1": '{"PDFUACompliance":{"type":"boolean","value":true}}',
+    "1b": '{"SelectPdfVersion":{"type":"long","value":"1"}}',
+    "2b": '{"SelectPdfVersion":{"type":"long","value":"2"}}',
+    "3b": '{"SelectPdfVersion":{"type":"long","value":"3"}}',
+    "ua1": '{"PDFUACompliance":{"type":"boolean","value":"true"}}',
 }
 
 
@@ -82,6 +89,30 @@ def find_typst():
         (p for p in [os.path.join(HERE, "bin", "typst"),
                      os.path.join(HERE, "..", "typstapi", "bin", "typst")]
          if os.path.exists(p)), None)
+
+
+def engine_version(binary, *args):
+    """First line of the engine's own version output, or None.
+
+    Recorded per engine because a conformance result is only meaningful
+    against a specific build -- WeasyPrint 57 and 69 disagree about which
+    standards exist at all.
+    """
+    try:
+        r = subprocess.run([binary, *args], capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    text = ((r.stdout or b"") + b" " + (r.stderr or b"")).decode(errors="replace")
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    return lines[0] if lines else None
+
+
+VERSION_ARGS = {
+    "chrome": ("--version",),
+    "typst": ("--version",),
+    "weasyprint": ("--version",),
+    "libreoffice": ("--version",),
+}
 
 
 def find_weasyprint():
@@ -231,9 +262,13 @@ def main():
         "validator": version,
         "engines": {}, "labels": {}, "results": {},
     }
+    report["versions"] = {}
     for key, label, _, _, _ in ENGINES:
         report["engines"][key] = found[key] or "not installed (skipped)"
         report["labels"][key] = label
+        if found[key]:
+            report["versions"][key] = engine_version(
+                found[key], *VERSION_ARGS.get(key, ("--version",)))
 
     work = tempfile.mkdtemp()
     for label, flavour in FLAVOURS:

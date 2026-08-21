@@ -59,7 +59,7 @@ def build_svg(report):
     rows = list(results)
 
     width = W_LABEL + W_CELL * len(engines) + PAD * 2
-    height = H_HEAD + H_ROW * len(rows) + PAD * 2 + 34
+    height = H_HEAD + H_ROW * len(rows) + PAD * 2 + 48
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
@@ -108,11 +108,17 @@ def build_svg(report):
                     f'text-anchor="middle" font-size="12" font-weight="700" '
                     f'fill="{ink}">{text}</text>')
 
+    versions = report.get("versions", {})
+    engine_str = " · ".join(
+        esc(versions[e]) for e in engines if versions.get(e))
     foot = (f'{esc(report.get("validator", "veraPDF"))} · '
             f'{esc(report.get("platform", ""))} · generated '
             f'{esc(report.get("generated", ""))}')
-    out.append(f'<text x="{PAD}" y="{height - PAD + 2}" font-size="11" '
+    out.append(f'<text x="{PAD}" y="{height - PAD - 10}" font-size="11" '
                f'fill="{MUTED}">{foot}</text>')
+    if engine_str:
+        out.append(f'<text x="{PAD}" y="{height - PAD + 4}" font-size="10" '
+                   f'fill="{MUTED}">{engine_str}</text>')
     out.append("</svg>")
     return "\n".join(out)
 

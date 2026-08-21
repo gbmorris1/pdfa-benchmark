@@ -66,12 +66,27 @@ why the two-vendor generate-then-convert workaround exists at all.
 
 ## Engines
 
-| Engine | Approach | Conformance switch |
-|---|---|---|
-| Headless Chrome | Chromium print-to-PDF | none |
-| Typst | native document model | `--pdf-standard` |
-| WeasyPrint | non-Chromium HTML renderer | `--pdf-variant` |
-| LibreOffice | office suite export filter | `SelectPdfVersion`, `PDFUACompliance` |
+| Engine | Approach | Conformance switch | Pinned |
+|---|---|---|---|
+| Headless Chrome | Chromium print-to-PDF | none | Debian `chromium` |
+| Typst | native document model | `--pdf-standard` | v0.15.1 |
+| WeasyPrint | non-Chromium HTML renderer | `--pdf-variant` | 69.0 via pip |
+| LibreOffice | office suite export filter | `SelectPdfVersion`, `PDFUACompliance` | Debian `libreoffice-writer` |
+
+Each engine's own `--version` output is recorded in `results.json` and printed
+under the matrix, because a conformance verdict only means something against a
+specific build.
+
+**WeasyPrint is pinned via pip rather than apt on purpose.** Debian bookworm
+ships 57.2, which predates the PDF/A `a` and `u` variants entirely. Testing it
+would report a three-year-old version's gaps as though they were inherent to
+the engine, which would flatter Typst for the wrong reason.
+
+**One substitution, disclosed:** WeasyPrint offers no plain `pdf/a-4`, only
+`a-4e`, `a-4f` and `a-4u`. PDF/A-4U is a conformance level of PDF/A-4, so the
+harness asks for `pdf/a-4u` rather than recording "unsupported". That is the
+reading most generous to WeasyPrint, which is how an ambiguity should be
+resolved in a benchmark whose author ships a competitor.
 
 WeasyPrint is the interesting one. It is an HTML renderer that is *not*
 Chromium, so it tests whether the real dividing line is "browser versus not" or

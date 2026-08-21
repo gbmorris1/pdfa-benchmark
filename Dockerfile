@@ -6,14 +6,22 @@
 FROM debian:bookworm-slim
 
 ARG TYPST_VERSION=v0.15.1
+ARG WEASYPRINT_VERSION=69.0
 ARG VERAPDF_URL=https://software.verapdf.org/rel/verapdf-installer.zip
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       curl xz-utils unzip ca-certificates python3 default-jre-headless \
       chromium fonts-liberation \
-      weasyprint \
       libreoffice-writer \
+      python3-pip libpango-1.0-0 libpangoft2-1.0-0 \
  && rm -rf /var/lib/apt/lists/*
+
+# WeasyPrint is pinned via pip rather than taken from apt. Bookworm ships
+# 57.2, which predates the PDF/A 'a' and 'u' variants entirely -- benchmarking
+# that version would report version-specific gaps as if they were inherent to
+# the engine. Everything else here is pinned, so this is too.
+RUN pip3 install --no-cache-dir --break-system-packages \
+      "weasyprint==${WEASYPRINT_VERSION}"
 
 # Typst
 RUN ARCH="$(dpkg --print-architecture)" \
