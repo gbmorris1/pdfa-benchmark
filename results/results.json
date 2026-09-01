@@ -1,5 +1,5 @@
 {
- "generated": "2026-08-21",
+ "generated": "2026-09-01",
  "platform": "Linux x86_64",
  "validator": "veraPDF 1.30.2",
  "engines": {
@@ -394,7 +394,7 @@
   }
  },
  "versions": {
-  "chrome": "Chromium 151.0.7922.137 built on Debian GNU/Linux 12 (bookworm)",
+  "chrome": "Chromium 151.0.7922.173 built on Debian GNU/Linux 12 (bookworm)",
   "typst": "typst 0.15.1 (9dfd3a08)",
   "weasyprint": "WeasyPrint version 69.0",
   "libreoffice": "LibreOffice 7.4.7.2 40(Build:2)"
