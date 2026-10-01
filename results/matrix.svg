@@ -77,6 +77,6 @@
 <text x="447" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
 <rect x="511" y="360" width="108" height="31" rx="5" fill="#e7f5ec"/>
 <text x="565" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#136c33">PASS</text>
-<text x="20" y="434" font-size="11" fill="#6b6b6b">veraPDF 1.30.2 · Linux x86_64 · generated 2026-09-01</text>
-<text x="20" y="448" font-size="10" fill="#6b6b6b">Chromium 151.0.7922.173 built on Debian GNU/Linux 12 (bookworm) · typst 0.15.1 (9dfd3a08) · WeasyPrint version 69.0 · LibreOffice 7.4.7.2 40(Build:2)</text>
+<text x="20" y="434" font-size="11" fill="#6b6b6b">veraPDF 1.30.2 · Linux x86_64 · generated 2026-10-01</text>
+<text x="20" y="448" font-size="10" fill="#6b6b6b">Chromium 154.0.8037.92 built on Debian GNU/Linux 12 (bookworm) · typst 0.15.1 (9dfd3a08) · WeasyPrint version 69.0 · LibreOffice 7.4.7.2 40(Build:2)</text>
 </svg>
