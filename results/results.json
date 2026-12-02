@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-01",
+ "generated": "2026-12-02",
  "platform": "Linux x86_64",
- "validator": "veraPDF 1.30.3",
+ "validator": "veraPDF 1.30.4",
  "engines": {
   "chrome": "/usr/bin/chromium",
   "typst": "/usr/local/bin/typst",
@@ -21,8 +21,13 @@
     "rules_violated": 9,
     "rules": [
      {
-      "clause": "6.1.3",
+      "clause": "6.7.3",
       "test": 1,
+      "failed_checks": 1
+     },
+     {
+      "clause": "6.7.3",
+      "test": 6,
       "failed_checks": 1
      },
      {
@@ -31,9 +36,9 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.2.3.3",
-      "test": 1,
-      "failed_checks": 90
+      "clause": "6.7.3",
+      "test": 2,
+      "failed_checks": 1
      },
      {
       "clause": "6.3.5",
@@ -42,26 +47,21 @@
      },
      {
       "clause": "6.7.3",
-      "test": 6,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.7.2",
-      "test": 1,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.7.3",
-      "test": 2,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.7.3",
       "test": 7,
       "failed_checks": 1
      },
      {
-      "clause": "6.7.3",
+      "clause": "6.2.3.3",
+      "test": 1,
+      "failed_checks": 90
+     },
+     {
+      "clause": "6.1.3",
+      "test": 1,
+      "failed_checks": 1
+     },
+     {
+      "clause": "6.7.2",
       "test": 1,
       "failed_checks": 1
      }
@@ -90,13 +90,13 @@
     "rules": [
      {
       "clause": "6.7.3",
-      "test": 6,
+      "test": 7,
       "failed_checks": 1
      },
      {
-      "clause": "6.2.3.3",
-      "test": 1,
-      "failed_checks": 90
+      "clause": "6.7.3",
+      "test": 2,
+      "failed_checks": 1
      },
      {
       "clause": "6.7.3",
@@ -114,23 +114,23 @@
       "failed_checks": 1
      },
      {
+      "clause": "6.2.3.3",
+      "test": 1,
+      "failed_checks": 90
+     },
+     {
+      "clause": "6.7.3",
+      "test": 6,
+      "failed_checks": 1
+     },
+     {
       "clause": "6.7.2",
       "test": 1,
       "failed_checks": 1
      },
      {
-      "clause": "6.7.3",
-      "test": 7,
-      "failed_checks": 1
-     },
-     {
       "clause": "6.1.3",
       "test": 1,
-      "failed_checks": 1
-     },
-     {
-      "clause": "6.7.3",
-      "test": 2,
       "failed_checks": 1
      }
     ]
@@ -162,14 +162,14 @@
     "rules_violated": 3,
     "rules": [
      {
-      "clause": "6.6.2.1",
-      "test": 1,
-      "failed_checks": 1
-     },
-     {
       "clause": "6.2.4.3",
       "test": 2,
       "failed_checks": 90
+     },
+     {
+      "clause": "6.6.2.1",
+      "test": 1,
+      "failed_checks": 1
      },
      {
       "clause": "6.1.3",
@@ -200,11 +200,6 @@
     "rules_violated": 3,
     "rules": [
      {
-      "clause": "6.1.3",
-      "test": 1,
-      "failed_checks": 1
-     },
-     {
       "clause": "6.6.2.1",
       "test": 1,
       "failed_checks": 1
@@ -213,6 +208,11 @@
       "clause": "6.2.4.3",
       "test": 2,
       "failed_checks": 90
+     },
+     {
+      "clause": "6.1.3",
+      "test": 1,
+      "failed_checks": 1
      }
     ]
    },
@@ -279,14 +279,14 @@
       "failed_checks": 1
      },
      {
-      "clause": "6.2.4.3",
-      "test": 2,
-      "failed_checks": 90
-     },
-     {
       "clause": "6.6.2.1",
       "test": 1,
       "failed_checks": 1
+     },
+     {
+      "clause": "6.2.4.3",
+      "test": 2,
+      "failed_checks": 90
      }
     ]
    },
@@ -394,7 +394,7 @@
   }
  },
  "versions": {
-  "chrome": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+  "chrome": "Chromium 156.0.8078.114 built on Debian GNU/Linux 12 (bookworm)",
   "typst": "typst 0.15.1 (9dfd3a08)",
   "weasyprint": "WeasyPrint version 69.0",
   "libreoffice": "LibreOffice 7.4.7.2 40(Build:2)"
